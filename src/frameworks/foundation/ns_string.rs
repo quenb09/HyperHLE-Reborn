@@ -12,7 +12,7 @@
 
 mod path_algorithms;
 
-use super::{_nib_archive_decoder, ns_array, unichar, NSInteger};
+use super::{_nib_archive_decoder, ns_array, ns_property_list_serialization, unichar, NSInteger};
 use super::{
     NSComparisonResult, NSNotFound, NSOrderedAscending, NSOrderedDescending, NSOrderedSame,
     NSRange, NSUInteger,
@@ -2180,6 +2180,14 @@ pub const CLASSES: ClassExports = objc_classes! {
 }
 
 // MARK: - Property list parsing
+
+// Parses the receiver as a text (XML or old-style ASCII) property list.
+// https://developer.apple.com/documentation/foundation/nsstring/propertylist
+// Apple raises NSParseErrorException for invalid input, we return nil.
+- (id)propertyList {
+    let string = to_rust_string(env, this);
+    ns_property_list_serialization::property_list_from_string(env, &string)
+}
 
 - (id)propertyListFromStringsFileFormat {
     // Parses the .strings file format: "key" = "value"; pairs separated by

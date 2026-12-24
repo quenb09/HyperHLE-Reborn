@@ -225,6 +225,20 @@ pub(super) fn deserialize_plist_from_file(
     deserialize_plist(env, &root, NSPropertyListImmutable)
 }
 
+/// Internals of `-[NSString propertyList]`. Returns an autoreleased object,
+/// or `nil` if the text can't be parsed.
+pub(super) fn property_list_from_string(env: &mut Environment, string: &str) -> id {
+    let root = match property_list::read(string.as_bytes()) {
+        Ok(root) => root,
+        Err(err) => {
+            log!("Warning: -[NSString propertyList] couldn't parse: {}", err);
+            return nil;
+        }
+    };
+    let object = deserialize_plist(env, &root, NSPropertyListImmutable);
+    autorelease(env, object)
+}
+
 /// CF-level entry point for `CFPropertyListCreateFromXMLData`.
 ///
 /// Parses XML plist `data` and returns the deserialized object, or `nil` on
