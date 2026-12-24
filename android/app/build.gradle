@@ -110,9 +110,9 @@ android {
     }
     defaultConfig {
         def branding = getTouchHLEBranding()
-        applicationId 'org.hyperhle.reborn'
+        applicationId 'org.hyperhle.monkeyfix'
         applicationIdSuffix(branding.isEmpty() ? null : '.' + branding.toLowerCase())
-        resValue 'string', 'app_name', join('HyperHLE-Reborn', ' ', branding)
+        resValue 'string', 'app_name', 'HyperHLE Monkey Fix'
         buildConfigField 'String', 'APP_NAME', ('"' + join('HyperHLE-Reborn', ' ', branding) + '"')
         manifestPlaceholders = [
                 icon: (branding.toLowerCase() == 'unofficial' ? '@drawable/icon' : join('@drawable/icon', '_', branding.toLowerCase()))
